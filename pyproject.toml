@@ -1,0 +1,6 @@
+[project]
+name = "state-adaptive-policy-caleai2027"
+version = "1.0.0"
+description = "Simulations and figures for 'Long-Term Matching Maximization in Two-Sided Job Recommendation' (CALEAI @ AAAI-27)"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "matplotlib>=3.9"]

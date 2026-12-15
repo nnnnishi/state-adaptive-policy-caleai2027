@@ -1,0 +1,23 @@
+{
+  "greedy_moment_a": 0.22515223854201544,
+  "greedy_moment_b": 0.011152751896873302,
+  "n_users": 10000,
+  "n_obs": 287432.0,
+  "cells": 2601,
+  "cells_seen": 2601,
+  "median_cell_count": 27.0,
+  "cells_under_20": 0.2045367166474433,
+  "rmse_raw": 0.0957457580392336,
+  "rmse_fit": 0.01734193979700591,
+  "rmse_delta_raw": 0.09455237196611263,
+  "rmse_delta_fit": 0.01805701524935996,
+  "neg_delta_raw": 0.33098039215686276,
+  "neg_delta_fit": 0.0,
+  "exact_monotone_F": true,
+  "exact_monotone_R": true,
+  "delta_exact_onboarding": 0.012485592438515967,
+  "delta_exact_established": 0.0028186844681440002,
+  "delta_exact_lapsing": 0.0937369018002269,
+  "min_cell_count": 4.0,
+  "max_cell_count": 2199.0
+}

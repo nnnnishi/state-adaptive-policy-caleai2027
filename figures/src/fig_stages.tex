@@ -1,0 +1,41 @@
+\documentclass[border=1pt]{standalone}
+\input{style.tex}
+\begin{document}
+\fontsize{8}{9.6}\selectfont
+\begin{tikzpicture}[
+    x=1cm, y=1cm, text=cInk,
+    head/.style={rounded corners=1.5pt, fill=cHead, text=white, font=\bfseries,
+                 minimum width=2.06cm, minimum height=0.46cm, inner sep=0pt},
+    rowlab/.style={anchor=west, text=cMuted, font=\itshape, inner sep=0pt},
+    cell/.style={align=center, text width=2.1cm, inner sep=0pt},
+    chip/.style={rounded corners=1.5pt, minimum width=1.6cm, minimum height=0.44cm,
+                 inner sep=0pt},
+  ]
+  % column centres
+  \def\xa{2.62} \def\xb{4.86} \def\xc{7.10}
+  % headers
+  \node[head] at (\xa, 0) {Onboarding};
+  \node[head] at (\xb, 0) {Established};
+  \node[head] at (\xc, 0) {Lapsing};
+  % row: state
+  \node[rowlab] at (0, -0.62) {State};
+  \node[cell] at (\xa, -0.62) {$F$ small};
+  \node[cell] at (\xb, -0.62) {$F$ large, $R$ small};
+  \node[cell] at (\xc, -0.62) {$R$ large};
+  \draw[cRule, line width=0.4pt] (0, -0.93) -- (8.13, -0.93);
+  % row: advisor's policy
+  \node[rowlab, align=left] at (0, -1.42) {Advisor's\\[-1pt]policy};
+  \node[cell] at (\xa, -1.42) {help the search\\[-1pt]get started};
+  \node[cell] at (\xb, -1.42) {recommend jobs\\[-1pt]likely to match};
+  \node[cell] at (\xc, -1.42) {rekindle\\[-1pt]motivation};
+  \draw[cRule, line width=0.4pt] (0, -1.91) -- (8.13, -1.91);
+  % row: emphasized score
+  \node[rowlab, align=left] at (0, -2.50) {Emphasized\\[-1pt]score};
+  \node[chip, fill=cActionBg] at (\xa, -2.36) {$\Puser$};
+  \node[chip, fill=cMatchBg]  at (\xb, -2.36) {$\Puser\cdot\Pcomp$};
+  \node[chip, fill=cActionBg] at (\xc, -2.36) {$\Puser$};
+  \node[cell, text=cMuted] at (\xa, -2.80) {jobseeker action};
+  \node[cell, text=cMuted] at (\xb, -2.80) {match};
+  \node[cell, text=cMuted] at (\xc, -2.80) {jobseeker action};
+\end{tikzpicture}
+\end{document}

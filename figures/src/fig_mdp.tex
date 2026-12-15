@@ -1,0 +1,40 @@
+\documentclass[border=1pt]{standalone}
+\input{style.tex}
+\begin{document}
+\fontsize{8}{9.6}\selectfont
+\begin{tikzpicture}[
+    x=1cm, y=1cm, text=cInk,
+    state/.style={draw=cInk, line width=0.6pt, rounded corners=1.5pt, fill=white,
+                  minimum width=1.5cm, minimum height=0.5cm, inner sep=0pt},
+    absorb/.style={state, fill=black!8},
+    tr/.style={-{Stealth[length=4.2pt,width=3.6pt]}, line width=0.6pt, cInk},
+    ev/.style={font=\itshape, text=cMuted, inner sep=0pt, anchor=south},
+    pr/.style={anchor=west, inner sep=0pt},
+  ]
+  \node[state]  (s) at (0, 0)        {$(F,\,R,\,0)$};
+  \node[absorb] (c) at (3.15, 1.0)   {$(F,\,R,\,1)$};
+  \node[state]  (a) at (3.15, 0)     {$(F{+}1,\,0,\,0)$};
+  \node[state]  (n) at (3.15, -1.0)  {$(F,\,R{+}1,\,0)$};
+
+  \coordinate (fork) at (1.02, 0);
+  \draw[tr] (s.east) -- (a.west);
+  \draw[tr] (fork) |- (c.west);
+  \draw[tr] (fork) |- (n.west);
+  \node[ev] at (1.71, 1.05)  {churn};
+  \node[ev] at (1.71, 0.05)  {action};
+  \node[ev] at (1.71, -0.95) {no action};
+  \draw[tr] ($(c.north)+(-0.22,0)$) arc[start angle=200, end angle=-20, radius=0.235];
+
+  \node[pr] at (4.05, 1.0)  {$\Pchurn$};
+  \node[pr] at (4.05, 0)    {$(1-\Pchurn)\,\Pany(\mathcal{J}')$};
+  \node[pr] at (4.05, -1.0) {$(1-\Pchurn)\bigl(1-\Pany(\mathcal{J}')\bigr)$};
+  \node[anchor=west, inner sep=0pt, text=cMuted] at (3.57, 1.50) {absorbing, reward $0$};
+
+  \node[anchor=south, inner sep=0pt, text=cMuted] at (0, 0.36) {jobseeker state};
+  \node[anchor=north, align=center, inner sep=0pt] at (0, -0.40)
+    {show $\mathcal{J}'\subseteq\mathcal{J}$\\[-0.5pt]with $|\mathcal{J}'|=K$};
+  \node[anchor=north west, inner sep=0pt] at (-0.82, -1.52)
+    {reward per period:\; $\sum_{j\in\mathcal{J}'}\Puser(j)\,\Pcomp(j)$
+     \quad (expected matches)};
+\end{tikzpicture}
+\end{document}
